@@ -1,0 +1,481 @@
+/* ——— Structure ——— */
+.shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+}
+
+.content {
+  min-width: 0;
+  padding: 28px 36px 48px;
+}
+
+/* ——— Rail rouge (bloc de l'emblème) ——— */
+.rail {
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.railInner {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 22px 16px 20px;
+  overflow-y: auto;
+}
+
+.railPending {
+  flex: 1;
+}
+
+.mobileWordmark {
+  width: 84px;
+  height: auto;
+  color: var(--brand-cream);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.emblemTile,
+.emblemTileSmall {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--brand-cream);
+  color: var(--brand-red);
+  border-radius: 4px;
+}
+
+.emblemTile {
+  width: 44px;
+  height: 44px;
+}
+
+.emblemTileSmall {
+  width: 34px;
+  height: 34px;
+}
+
+.emblem {
+  width: 72%;
+  height: 72%;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wordmark {
+  width: 104px;
+  height: auto;
+  color: var(--brand-cream);
+}
+
+.brandProduct {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--on-red);
+}
+
+.establishment {
+  border-top: 1px solid rgba(245, 239, 220, 0.35);
+  border-bottom: 1px solid rgba(245, 239, 220, 0.35);
+  padding: 14px 6px;
+}
+
+.establishmentName {
+  font-weight: 700;
+  font-size: 16px;
+  font-stretch: 92%;
+  line-height: 1.2;
+}
+
+.establishmentMeta {
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+.statusBadge,
+.statusBadgeInline {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  background: var(--brand-cream);
+  color: var(--red-deep);
+}
+
+.statusBadge {
+  margin-top: 10px;
+  padding: 2px 8px;
+}
+
+.statusBadgeInline {
+  margin-left: 8px;
+  padding: 1px 6px;
+  vertical-align: 2px;
+}
+
+.railNavWrap {
+  flex: 1;
+}
+
+.railNav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.railLink {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: var(--radius-s);
+  color: var(--on-red);
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    color var(--dur-move) var(--ease-out);
+}
+
+.railLink:hover {
+  background: var(--red-deep);
+}
+
+.railLink:active {
+  background: var(--red-press);
+}
+
+.railLink[aria-current="page"] {
+  color: var(--red-deep);
+  font-weight: 700;
+}
+
+.railLink[aria-current="page"]:hover {
+  background: transparent;
+}
+
+/* Pastille crème de la page active : elle glisse vers le lien suivant à chaque navigation. */
+.railIndicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-s);
+  background: var(--brand-cream);
+}
+
+.railIcon {
+  flex: none;
+  transition: transform var(--dur-move) var(--ease-spring);
+}
+
+.railLink:hover .railIcon {
+  transform: translateX(2px) rotate(-4deg);
+}
+
+.railLink:active .railIcon {
+  transform: scale(0.9);
+  transition-duration: var(--dur-press);
+}
+
+.railLink:focus-visible {
+  outline-color: var(--brand-cream);
+}
+
+.me {
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px;
+  font-size: 13px;
+}
+
+.meName {
+  font-weight: 600;
+}
+
+/* ——— Scan Express ——— */
+.scanBar,
+.scanFloating {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--red);
+  color: var(--on-red);
+  text-decoration: none;
+  font-weight: 700;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-move) var(--ease-out),
+    transform var(--dur-move) var(--ease-spring);
+}
+
+.scanBar {
+  padding: 12px 20px;
+  border-radius: var(--radius-m);
+  font-size: 16px;
+  box-shadow: var(--shadow-raise);
+}
+
+.scanBar:hover,
+.scanFloating:hover {
+  background: var(--red-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+
+.scanBar:active,
+.scanFloating:active {
+  background: var(--red-press);
+  transform: translateY(1px) scale(0.97);
+  box-shadow: var(--shadow-raise);
+  transition-duration: var(--dur-press);
+}
+
+/* Au survol, une ligne crème balaie l'icône comme le faisceau d'un lecteur. */
+.scanIcon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.scanIcon::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-cream);
+  opacity: 0;
+}
+
+.scanBar:hover .scanIcon::after,
+.scanFloating:hover .scanIcon::after,
+.scanBar:focus-visible .scanIcon::after {
+  opacity: 1;
+  animation: scan-sweep 900ms var(--ease-press) infinite alternate;
+}
+
+@keyframes scan-sweep {
+  from {
+    top: 18%;
+  }
+  to {
+    top: 78%;
+  }
+}
+
+.scanFloating {
+  display: none;
+}
+
+/* ——— Mobile ——— */
+.mobileHeader,
+.tabBar {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+
+  .railInner {
+    padding: 18px 12px;
+    align-items: center;
+  }
+
+  .brandText,
+  .establishment,
+  .railLabel,
+  .me {
+    display: none;
+  }
+
+  .railLink {
+    justify-content: center;
+    padding: 11px;
+  }
+
+  .content {
+    padding: 24px 24px 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    display: block;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .mobileHeader {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--red);
+    color: var(--on-red);
+    font-weight: 700;
+  }
+
+  .content {
+    padding: 20px 16px calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .tabBar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    background: var(--panel);
+    border-top: 1px solid var(--rule-strong);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border-radius: var(--radius-s);
+  }
+
+  .tab[aria-current="page"] {
+    color: var(--red-deep);
+  }
+
+  .tabIconWrap {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 28px;
+  }
+
+  .tabIndicator {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--red-tint);
+  }
+
+  .tabIcon {
+    transition: transform var(--dur-move) var(--ease-spring);
+  }
+
+  .tab:active .tabIcon {
+    transform: scale(0.86);
+    transition-duration: var(--dur-press);
+  }
+
+  .scanFloating {
+    display: inline-flex;
+    position: fixed;
+    z-index: 6;
+    right: 16px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    padding: 15px 20px;
+    border-radius: 999px;
+    font-size: 16px;
+    box-shadow: var(--shadow-float);
+  }
+}
+
+@media (max-width: 380px) {
+  .scanFloatingLabel {
+    display: none;
+  }
+}
+
+/* ——— Compte et établissement ——— */
+.switcher {
+  margin-top: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-s);
+  border: 1px solid rgba(245, 239, 220, 0.45);
+  background: transparent;
+  color: var(--on-red);
+  font: inherit;
+  font-size: 13px;
+}
+
+.switcher option {
+  color: var(--ink);
+}
+
+.logout {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-red);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.mobileLogout {
+  margin-left: auto;
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  color: var(--on-red);
+  cursor: pointer;
+}
+
+.billingBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 1480px;
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  border-radius: var(--radius-m);
+  background: var(--warning-tint);
+  color: #6b3f00;
+  font-size: 14px;
+}
+
+.billingBanner a {
+  font-weight: 700;
+  color: inherit;
+}

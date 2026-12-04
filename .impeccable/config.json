@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sf pro text",
+        "createdAt": "2026-12-03T21:59:45.285Z",
+        "reason": "agent: Apple Wallet preview mimics the iOS system font that Wallet renders passes in"
+      }
+    ]
+  }
+}

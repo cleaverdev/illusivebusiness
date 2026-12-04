@@ -1,0 +1,1035 @@
+/* ——— Accueil public : l'emblème déplié en bandes ——— */
+
+.page {
+  --gutter: clamp(20px, 5vw, 64px);
+  --measure: 1240px;
+  background: var(--ground);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: var(--radius-s);
+  background: var(--brand-cream);
+  color: var(--red-deep);
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* ——— Héros : champ rouge plein ——— */
+
+.hero {
+  background: var(--red);
+  color: var(--on-red);
+  padding: 0 var(--gutter) clamp(48px, 7vw, 96px);
+  /* La première bande (et son entaille) entre en bas du premier écran. */
+  min-height: calc(100svh - 72px);
+  display: flex;
+  flex-direction: column;
+  /* Filet crème entre le champ rouge et la première bande, comme entre les bandes de l'emblème. */
+  border-bottom: 10px solid var(--ground);
+}
+
+.hero .heroBody {
+  flex: 1;
+}
+
+.hero ::selection {
+  background: var(--brand-cream);
+  color: var(--red-deep);
+}
+
+.hero :focus-visible {
+  outline-color: var(--brand-cream);
+}
+
+.nav {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--brand-cream);
+  text-decoration: none;
+}
+
+.navEmblem {
+  width: 30px;
+  height: auto;
+}
+
+.navWordmark {
+  height: 30px;
+  width: auto;
+}
+
+.navLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.navLinks a {
+  text-decoration: none;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+
+.navLinks a:hover {
+  text-decoration-line: underline;
+}
+
+.navButton {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1.5px solid var(--brand-cream);
+  border-radius: var(--radius-pill, 999px);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.navLinks .navButton:hover {
+  background: var(--brand-cream);
+  color: var(--red-deep);
+  text-decoration: none;
+}
+
+.heroBody {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding-top: clamp(24px, 5vw, 64px);
+}
+
+.heroTitle {
+  font-size: clamp(40px, 5.1vw, 76px);
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.heroLine {
+  display: block;
+}
+
+@media (min-width: 961px) {
+  .heroLine {
+    white-space: nowrap;
+  }
+}
+
+.heroText {
+  margin-top: 26px;
+  max-width: 46ch;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.45;
+}
+
+.heroActions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.ctaCream,
+.ctaRed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: var(--radius-m);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-move) var(--ease-out),
+    transform var(--dur-move) var(--ease-spring);
+}
+
+.ctaCream:hover,
+.ctaRed:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+
+.ctaCream {
+  background: var(--brand-cream);
+  color: var(--red-deep);
+}
+
+.ctaCream:hover {
+  background: var(--panel);
+}
+
+.ctaRed {
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.ctaRed:hover {
+  background: var(--red-deep);
+}
+
+.ctaCream:active,
+.ctaRed:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: none;
+  transition-duration: var(--dur-press);
+}
+
+.ctaGhost {
+  font-weight: 700;
+  font-size: 16px;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.heroNote {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--red-tint);
+}
+
+/* Carte et pass superposés, à l'échelle d'un téléphone */
+.heroStage {
+  margin: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  align-items: start;
+}
+
+.stageWallet {
+  grid-column: 5 / 13;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Le pass rouge se détache du champ rouge par un cadre crème plein. */
+.stageWallet > div {
+  outline: 3px solid var(--brand-cream);
+  box-shadow: var(--shadow-float);
+}
+
+/* La carte se pose dans la zone vide à gauche du QR code du pass : elle ne coupe aucun texte. */
+.heroStage {
+  position: relative;
+  container-type: inline-size;
+}
+
+
+.stageCard {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 64%;
+  width: calc(100% - 262px);
+  max-width: 290px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-float);
+}
+
+.stageCaption {
+  grid-column: 1 / -1;
+  /* Sous la carte, qui dépasse du bas du pass. */
+  margin-top: 48px;
+  font-size: 13px;
+  color: var(--red-tint);
+  text-align: right;
+}
+
+/* Sans la place de poser la carte à côté du QR code (tablette, petit portable), le pass reste seul :
+   le premier écran garde sa première bande. */
+@container (max-width: 470px) {
+  .stageCard {
+    display: none;
+  }
+
+  .stageCaption {
+    margin-top: 14px;
+  }
+}
+
+/* Sur téléphone, la carte revient sous le pass : le premier écran est de toute façon plus haut que l'écran. */
+@media (max-width: 640px) {
+  .stageWallet {
+    grid-column: 2 / 13;
+  }
+
+  .stageCard {
+    display: block;
+    position: static;
+    width: auto;
+    max-width: 340px;
+    grid-column: 1 / 11;
+    grid-row: 2;
+    margin-top: 18px;
+  }
+}
+
+/* ——— Les bandes ——— */
+
+.loop {
+  padding-top: 0;
+}
+
+@property --band-open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.band {
+  --notch-x: 50%;
+  --band-open: 1;
+  --notch-now: calc(var(--notch) * var(--band-open));
+  display: flex;
+  gap: var(--notch-now);
+  height: var(--band-h);
+  margin-top: 0;
+}
+
+.bandLeft,
+.bandRight {
+  background: var(--red);
+  color: var(--on-red);
+  height: 100%;
+}
+
+.bandLeft {
+  flex: 0 0 calc(var(--notch-x) - var(--notch-now) / 2);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  display: flex;
+  align-items: center;
+  padding-left: var(--gutter);
+  padding-right: calc(var(--slant) + 12px);
+  min-width: 0;
+}
+
+.bandRight {
+  flex: 1 1 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--slant) 100%);
+}
+
+.bandBare + .bandBare {
+  margin-top: 10px;
+}
+
+.bandTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-size: clamp(22px, 3.3vw, 46px);
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  min-width: 0;
+}
+
+.bandStep {
+  font-size: 0.5em;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  color: var(--red-tint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* L'entaille s'ouvre à mesure que la bande entre à l'écran. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .band {
+      animation: notch-open linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+/* L'entaille s'ouvre de part et d'autre de son axe : sa pointe ne bouge pas. */
+@keyframes notch-open {
+  from {
+    --band-open: 0;
+  }
+  to {
+    --band-open: 1;
+  }
+}
+
+.step {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 64px) var(--gutter) clamp(64px, 8vw, 112px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.stepFlip .stepCopy {
+  order: 2;
+}
+
+.stepLead {
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.42;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.facts {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  max-width: 52ch;
+  border-top: 1px solid var(--rule);
+}
+
+.facts li {
+  padding: 12px 0 12px 26px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  color: var(--ink-muted);
+}
+
+/* Puce : une mini bande rouge qui s'amincit */
+.facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 19px;
+  width: 14px;
+  height: 7px;
+  background:
+    linear-gradient(var(--red), var(--red)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(var(--red), var(--red)) 0 5px / 100% 2px no-repeat;
+}
+
+.stepVisual {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.visualCaption,
+.walletCaption {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.mockLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* Éditeur */
+.editorMock {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.editorFields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mockInput {
+  display: block;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: var(--ground);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-s);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+}
+
+.swatches i {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--rule-strong);
+}
+
+.editorPreview {
+  align-self: center;
+}
+
+/* Affiche de comptoir */
+.poster {
+  width: min(300px, 100%);
+  aspect-ratio: 210 / 297;
+  padding: 26px 24px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow-raise);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.posterEmblem {
+  width: 34px;
+  height: auto;
+  color: var(--red);
+}
+
+.posterTitle {
+  font-size: 22px;
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.posterText {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.posterQr {
+  display: block;
+  width: 62%;
+  margin: auto 0;
+  line-height: 0;
+}
+
+.posterQr svg {
+  width: 100%;
+  height: auto;
+}
+
+.posterFoot {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red-deep);
+}
+
+/* Scan Express */
+.scanMock {
+  width: min(320px, 100%);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ink);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-raise);
+}
+
+.scanViewport {
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+
+.scanFrame {
+  width: 108px;
+  height: 108px;
+  border: 3px solid var(--red);
+  border-radius: 14px;
+}
+
+.scanSheet {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 18px 20px;
+  background: var(--panel);
+  border-radius: 18px 18px 0 0;
+}
+
+.scanName {
+  font-size: 22px;
+  font-weight: 800;
+  font-stretch: 85%;
+}
+
+.scanBalance {
+  color: var(--ink-muted);
+}
+
+.scanBalance b {
+  font-size: 28px;
+  color: var(--ink);
+}
+
+.scanRow {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.scanStepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.scanStepper i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 50%;
+  font-style: normal;
+}
+
+.scanValidate {
+  margin-top: 12px;
+  padding: 12px;
+  text-align: center;
+  background: var(--red);
+  color: var(--on-red);
+  border-radius: var(--radius-m);
+  font-weight: 700;
+}
+
+/* Courbe */
+.chartMock {
+  width: 100%;
+  max-width: 480px;
+  padding: 18px 18px 12px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.chartTitle {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.chartTitle span {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+
+.chartGrid line {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.chartAxis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.chartLine {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chartPoint {
+  fill: var(--ink);
+}
+
+.chartPointNow {
+  fill: var(--red);
+}
+
+/* Les dernières bandes, de plus en plus fines */
+/* Les dernières bandes, de plus en plus fines, mènent à l'inscription : un seul filet crème les en sépare. */
+.taper {
+  margin-top: clamp(24px, 4vw, 48px);
+  padding-bottom: 10px;
+}
+
+/* ——— Client ——— */
+
+.client {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(72px, 9vw, 128px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.sectionTitle {
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.sectionLead {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.45;
+  max-width: 48ch;
+  color: var(--ink-muted);
+}
+
+.clientActions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.textLink {
+  color: var(--red-deep);
+  font-weight: 700;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.wallet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.walletCard {
+  width: min(360px, 100%);
+}
+
+.walletCard + .walletCard {
+  margin-top: -78px;
+}
+
+.walletCaption {
+  margin-top: 14px;
+}
+
+/* ——— Formules ——— */
+
+.plans {
+  border-top: 1px solid var(--rule);
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
+}
+
+.plansHead,
+.planTable,
+.plansContact {
+  max-width: var(--measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.planTable {
+  margin-top: 40px;
+  display: grid;
+  border-top: 2px solid var(--ink);
+}
+
+.plan {
+  padding: 22px 22px 26px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plan + .plan {
+  padding-left: 22px;
+  border-left: 1px solid var(--rule);
+}
+
+.planTrial {
+  position: relative;
+}
+
+.planTrial::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto 0;
+  height: 6px;
+  background: var(--red);
+}
+
+.planName {
+  font-size: 24px;
+  font-weight: 800;
+  font-stretch: 82%;
+}
+
+.planPrice {
+  font-size: 30px;
+  font-weight: 800;
+  font-stretch: 86%;
+  line-height: 1.1;
+}
+
+.planPrice span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.planPrice .planOnRequest {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.planText {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.planLines {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 14px;
+}
+
+.planLines li {
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.planBadge {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red-deep);
+}
+
+.plansContact {
+  margin-top: 28px;
+  color: var(--ink-muted);
+}
+
+/* ——— Inscription : la pointe ——— */
+
+.signup {
+  background: var(--red);
+  color: var(--on-red);
+  padding: clamp(64px, 8vw, 112px) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  justify-content: center;
+}
+
+.signup ::selection {
+  background: var(--brand-cream);
+  color: var(--red-deep);
+}
+
+.signupCopy {
+  max-width: 560px;
+  justify-self: end;
+}
+
+.signupEmblem {
+  width: 64px;
+  height: auto;
+  color: var(--brand-cream);
+}
+
+.signupTitle {
+  margin-top: 26px;
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.signupText {
+  margin-top: 20px;
+  font-size: 18px;
+  max-width: 40ch;
+  color: var(--red-tint);
+}
+
+.signupPanel {
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius-m);
+  padding: 26px;
+}
+
+.signupFoot {
+  margin-top: 16px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+/* ——— Pied de page ——— */
+
+.footer {
+  padding: 28px var(--gutter) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin: 0 auto;
+}
+
+.footWordmark {
+  height: 24px;
+  width: auto;
+  color: var(--red);
+}
+
+.footLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.footLinks a {
+  text-underline-offset: 4px;
+}
+
+/* ——— Responsive ——— */
+
+@media (max-width: 960px) {
+  .heroBody,
+  .step,
+  .client,
+  .signup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stepFlip .stepCopy {
+    order: 0;
+  }
+
+  .heroStage {
+    max-width: 520px;
+  }
+
+  .signupCopy {
+    justify-self: start;
+  }
+
+  .planTable {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .plan:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .plan:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 640px) {
+  .navHideSmall {
+    display: none;
+  }
+
+  /* Sur téléphone, la moitié gauche d'une entaille centrée ne laisse pas la place au titre de l'étape : l'entaille se décale à droite. */
+  .band {
+    --notch-x: 82%;
+  }
+
+  .bandTitle {
+    font-size: clamp(20px, 6vw, 26px);
+  }
+
+
+  .editorMock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .walletCard + .walletCard {
+    margin-top: -64px;
+  }
+
+  .planTable {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .plan,
+  .plan + .plan {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .plan + .plan {
+    border-top: 1px solid var(--rule);
+  }
+
+  .signupPanel {
+    padding: 20px;
+  }
+}

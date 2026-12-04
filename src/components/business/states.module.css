@@ -1,0 +1,115 @@
+/* ——— Chargement ——— */
+.skeletonPage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1480px;
+}
+
+.skTitle,
+.skLine,
+.skValue,
+.skPanel,
+.skStats {
+  border-radius: var(--radius-s);
+  background: linear-gradient(90deg, var(--panel-sunk) 0%, var(--panel) 50%, var(--panel-sunk) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skTitle {
+  width: 260px;
+  height: 34px;
+}
+
+.skStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+  background: var(--panel);
+  animation: none;
+}
+
+.skStat {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skLine {
+  width: 60%;
+  height: 14px;
+}
+
+.skValue {
+  width: 40%;
+  height: 34px;
+}
+
+.skSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+}
+
+.skPanel {
+  height: 320px;
+  border-radius: var(--radius-m);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .skSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .skStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ——— Messages (erreur, section à venir) ——— */
+.message {
+  max-width: 560px;
+  padding: 36px 40px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.messageTitle {
+  font-size: 26px;
+  font-weight: 800;
+  font-stretch: 90%;
+}
+
+.messageText {
+  margin-top: 8px;
+  color: var(--ink-muted);
+}
+
+.messageAction {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--red);
+  color: var(--on-red);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.messageAction:hover {
+  background: var(--red-deep);
+}

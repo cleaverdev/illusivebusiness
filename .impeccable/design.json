@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Illusive",
+  "extensions": {
+    "colorMeta": {
+      "brand-red": {
+        "role": "primary",
+        "displayName": "Rouge Illusive",
+        "canonical": "#ce2c37",
+        "tonalRamp": [
+          "#431315",
+          "#68191e",
+          "#8d2027",
+          "#b22730",
+          "#d95f65",
+          "#e59293",
+          "#eebbb8",
+          "#f6e0d9"
+        ]
+      },
+      "red-deep": {
+        "role": "primary",
+        "displayName": "Rouge profond",
+        "canonical": "#a81f2a"
+      },
+      "red-press": {
+        "role": "primary",
+        "displayName": "Rouge pressé",
+        "canonical": "#8e1822"
+      },
+      "red-tint": {
+        "role": "primary",
+        "displayName": "Rouge lavé",
+        "canonical": "#f3d9d2"
+      },
+      "red-wash": {
+        "role": "primary",
+        "displayName": "Rouge voile",
+        "canonical": "#f8e7df"
+      },
+      "brand-cream": {
+        "role": "neutral",
+        "displayName": "Crème Illusive",
+        "canonical": "#f5efdc",
+        "tonalRamp": [
+          "#4c433f",
+          "#797168",
+          "#a69f93",
+          "#d3cdbd",
+          "#f7f1e1",
+          "#f8f4e6",
+          "#f9f5e9",
+          "#faf7ed"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Crème clair",
+        "canonical": "#fbf8ef"
+      },
+      "panel-sunk": {
+        "role": "neutral",
+        "displayName": "Crème enfoncé",
+        "canonical": "#efe7cf"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filet",
+        "canonical": "#e2d6bd"
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Filet appuyé",
+        "canonical": "#cdbd9c"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "#2a1416",
+        "tonalRamp": [
+          "#1a0d0d",
+          "#1e0f0f",
+          "#221112",
+          "#271314",
+          "#5e4d4c",
+          "#938683",
+          "#bcb4ae",
+          "#e2ddd5"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Encre atténuée",
+        "canonical": "#6e5452"
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Encre légère",
+        "canonical": "#7a625c"
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Vert récompense",
+        "canonical": "#2c6e3f",
+        "tonalRamp": [
+          "#1a2317",
+          "#1f3722",
+          "#244b2c",
+          "#285f37",
+          "#60916b",
+          "#94b397",
+          "#bdcfba",
+          "#e2e7da"
+        ]
+      },
+      "success-tint": {
+        "role": "status",
+        "displayName": "Vert récompense (fond)",
+        "canonical": "#dcebd6"
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Ambre débit",
+        "canonical": "#9a5b00",
+        "tonalRamp": [
+          "#361e08",
+          "#502e06",
+          "#6b3f04",
+          "#864f02",
+          "#b2823c",
+          "#cbaa78",
+          "#dec9a7",
+          "#efe5d2"
+        ]
+      },
+      "warning-tint": {
+        "role": "status",
+        "displayName": "Ambre débit (fond)",
+        "canonical": "#f6e3bf"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Valeurs des indicateurs ; chasse resserrée, chiffres tabulaires."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titre de page, titres d'onboarding et de message."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titres de panneaux, nom de l'établissement."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant et cellules de tableau."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Libellés, méta, en-têtes de colonnes, graduations ; jamais en capitales espacées."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-raise",
+        "value": "0 1px 2px rgba(42, 20, 22, 0.08), 0 4px 12px rgba(42, 20, 22, 0.06)",
+        "purpose": "Scan Express dans la barre, option active du sélecteur de période."
+      },
+      {
+        "name": "shadow-float",
+        "value": "0 4px 10px rgba(142, 24, 34, 0.28), 0 12px 28px rgba(42, 20, 22, 0.18)",
+        "purpose": "Bouton Scan Express flottant sur mobile."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Transitions d'état (fond, couleur, translation) en 160ms."
+      },
+      {
+        "name": "shimmer",
+        "value": "1.4s linear infinite",
+        "purpose": "Miroitement des squelettes de chargement ; neutralisé par prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "split-narrow",
+        "value": "1280px"
+      },
+      {
+        "name": "rail-compact",
+        "value": "1100px"
+      },
+      {
+        "name": "stats-2x2",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      },
+      {
+        "name": "mobile-xs",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Scan Express",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale permanente : aplat rouge, texte crème, icône de scan.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/></svg><span>Scan Express</span></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 10px; background: var(--red, #ce2c37); color: var(--on-red, #f5efdc); font-family: var(--font-ui, 'Bricolage Grotesque'), system-ui, sans-serif; font-size: 16px; font-weight: 700; text-decoration: none; box-shadow: 0 1px 2px rgba(42,20,22,0.08), 0 4px 12px rgba(42,20,22,0.06); transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #a81f2a; } .ds-btn-primary:active { background: #8e1822; transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #ce2c37; outline-offset: 2px; }"
+    },
+    {
+      "name": "Scan Express flottant",
+      "kind": "button",
+      "refersTo": "button-floating",
+      "description": "Version mobile en pilule, au-dessus de la barre d'onglets.",
+      "html": "<a class=\"ds-btn-floating\" href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/></svg><span>Scan Express</span></a>",
+      "css": ".ds-btn-floating { display: inline-flex; align-items: center; gap: 10px; padding: 15px 20px; border-radius: 999px; background: #ce2c37; color: #f5efdc; font-family: var(--font-ui, 'Bricolage Grotesque'), system-ui, sans-serif; font-size: 16px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 10px rgba(142,24,34,0.28), 0 12px 28px rgba(42,20,22,0.18); transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-floating:hover { background: #a81f2a; } .ds-btn-floating:active { background: #8e1822; transform: translateY(1px); } .ds-btn-floating:focus-visible { outline: 2px solid #ce2c37; outline-offset: 2px; }"
+    },
+    {
+      "name": "Rail de navigation",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "Rail rouge plein, liens crème, entrée active inversée en crème.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-link\" aria-current=\"page\" href=\"#\">Tableau de bord</a><a class=\"ds-rail-link\" href=\"#\">Clients</a><a class=\"ds-rail-link\" href=\"#\">Cartes</a><a class=\"ds-rail-link\" href=\"#\">Opérations</a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 2px; width: 248px; padding: 16px; background: #ce2c37; font-family: var(--font-ui, 'Bricolage Grotesque'), system-ui, sans-serif; font-size: 15px; } .ds-rail-link { padding: 9px 10px; border-radius: 6px; color: #f5efdc; font-weight: 500; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-rail-link:hover { background: #a81f2a; } .ds-rail-link[aria-current=\"page\"] { background: #f5efdc; color: #a81f2a; font-weight: 700; } .ds-rail-link:focus-visible { outline: 2px solid #f5efdc; outline-offset: 2px; }"
+    },
+    {
+      "name": "Sélecteur de période",
+      "kind": "input",
+      "refersTo": "segmented",
+      "description": "Contrôle segmenté en creux ; l'option active devient une pièce posée.",
+      "html": "<div class=\"ds-segmented\"><a class=\"ds-seg-opt\" href=\"#\">7 j</a><a class=\"ds-seg-opt\" aria-current=\"true\" href=\"#\">30 j</a><a class=\"ds-seg-opt\" href=\"#\">90 j</a></div>",
+      "css": ".ds-segmented { display: inline-flex; padding: 3px; background: #efe7cf; border: 1px solid #e2d6bd; border-radius: 10px; font-family: var(--font-ui, 'Bricolage Grotesque'), system-ui, sans-serif; } .ds-seg-opt { padding: 7px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; color: #6e5452; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-seg-opt:hover { color: #2a1416; } .ds-seg-opt[aria-current=\"true\"] { background: #fbf8ef; color: #2a1416; box-shadow: 0 1px 2px rgba(42,20,22,0.08), 0 4px 12px rgba(42,20,22,0.06); } .ds-seg-opt:focus-visible { outline: 2px solid #ce2c37; outline-offset: 2px; }"
+    },
+    {
+      "name": "Pastilles d'opération",
+      "kind": "chip",
+      "refersTo": "chip-stamp",
+      "description": "Tampon (rouge), récompense (vert), débit (ambre) ; couleurs de statut uniquement.",
+      "html": "<span class=\"ds-op ds-op-stamp\">Tampon</span> <span class=\"ds-op ds-op-reward\">Récompense</span> <span class=\"ds-op ds-op-debit\">Débit</span>",
+      "css": ".ds-op { display: inline-block; padding: 3px 9px; border-radius: 999px; font-family: var(--font-ui, 'Bricolage Grotesque'), system-ui, sans-serif; font-size: 13px; font-weight: 700; } .ds-op-stamp { background: #f8e7df; color: #a81f2a; } .ds-op-reward { background: #dcebd6; color: #2c6e3f; } .ds-op-debit { background: #f6e3bf; color: #9a5b00; }"
+    },
+    {
+      "name": "Panneau",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Panneau crème clair fileté, sans ombre, titre et méta sur la ligne de base.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-head\"><h2 class=\"ds-panel-title\">Récompenses prêtes</h2><a class=\"ds-panel-link\" href=\"#\">Tout voir</a></div><p class=\"ds-panel-text\">Clients dont la carte est complète.</p></section>",
+      "css": ".ds-panel { background: #fbf8ef; border: 1px solid #e2d6bd; border-radius: 10px; padding: 18px 22px 20px; color: #2a1416; font-family: var(--font-ui, 'Bricolage Grotesque'), system-ui, sans-serif; font-size: 15px; } .ds-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; } .ds-panel-title { margin: 0; font-size: 18px; font-weight: 700; font-stretch: 92%; } .ds-panel-link { font-size: 14px; font-weight: 600; color: #a81f2a; text-underline-offset: 3px; } .ds-panel-link:hover { color: #8e1822; } .ds-panel-text { margin: 0; color: #6e5452; }"
+    },
+    {
+      "name": "Bande d'indicateurs",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Un panneau divisé par filets en cellules d'indicateur ; jamais des tuiles séparées.",
+      "html": "<div class=\"ds-stats\"><div class=\"ds-stat\"><div class=\"ds-stat-label\">Visites</div><div class=\"ds-stat-value\">1 284</div><div class=\"ds-stat-delta ds-up\">+12 % <span>vs période précédente</span></div></div><div class=\"ds-stat\"><div class=\"ds-stat-label\">Récompenses remises</div><div class=\"ds-stat-value\">46</div><div class=\"ds-stat-delta ds-down\">−4 % <span>vs période précédente</span></div></div></div>",
+      "css": ".ds-stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); background: #fbf8ef; border: 1px solid #e2d6bd; border-radius: 10px; color: #2a1416; font-family: var(--font-ui, 'Bricolage Grotesque'), system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-stat { padding: 18px 22px 16px; border-left: 1px solid #e2d6bd; } .ds-stat:first-child { border-left: 0; } .ds-stat-label { font-size: 14px; font-weight: 600; color: #6e5452; } .ds-stat-value { margin-top: 6px; font-size: 38px; line-height: 1; font-weight: 800; font-stretch: 88%; letter-spacing: -0.02em; } .ds-stat-delta { margin-top: 10px; font-size: 13px; font-weight: 700; } .ds-stat-delta span { font-weight: 400; color: #6e5452; } .ds-up { color: #2c6e3f; } .ds-down { color: #a81f2a; }"
+    },
+    {
+      "name": "Jauge en bandes",
+      "kind": "custom",
+      "description": "Signature : progression vers la récompense en bandes empilées qui s'amincissent, remplies depuis le haut (ici 7 sur 10, 10 bandes, 34px).",
+      "html": "<svg class=\"ds-gauge\" width=\"34\" height=\"34\" viewBox=\"0 0 34 34\" role=\"img\" aria-label=\"7 tampons sur 10\"><rect class=\"on\" x=\"0\" y=\"0\" width=\"34\" height=\"4.47\" rx=\"0.6\"/><rect class=\"on\" x=\"0\" y=\"6.07\" width=\"34\" height=\"4.15\" rx=\"0.6\"/><rect class=\"on\" x=\"0\" y=\"11.82\" width=\"34\" height=\"3.84\" rx=\"0.6\"/><rect class=\"on\" x=\"0\" y=\"17.26\" width=\"34\" height=\"3.52\" rx=\"0.6\"/><rect class=\"on\" x=\"0\" y=\"22.38\" width=\"34\" height=\"3.21\" rx=\"0.6\"/><rect class=\"on\" x=\"0\" y=\"27.19\" width=\"34\" height=\"2.89\" rx=\"0.6\"/><rect class=\"off\" x=\"0\" y=\"31.68\" width=\"34\" height=\"2.32\" rx=\"0.6\"/></svg>",
+      "css": ".ds-gauge { display: block; } .ds-gauge .on { fill: #ce2c37; } .ds-gauge .off { fill: #f3d9d2; }"
+    },
+    {
+      "name": "Courbe des visites",
+      "kind": "custom",
+      "description": "Trait d'encre épais, points carrés, grille légère, graduations sous chaque point ; la tranche courante en rouge.",
+      "html": "<div class=\"ds-line\"><svg viewBox=\"0 0 300 120\" preserveAspectRatio=\"none\" class=\"ds-line-svg\"><line x1=\"0\" x2=\"300\" y1=\"40\" y2=\"40\" class=\"grid\"/><line x1=\"0\" x2=\"300\" y1=\"80\" y2=\"80\" class=\"grid\"/><line x1=\"0\" x2=\"300\" y1=\"120\" y2=\"120\" class=\"base\"/><line x1=\"0\" x2=\"0\" y1=\"0\" y2=\"120\" class=\"base\"/><polyline points=\"30,84 110,52 190,68 270,30\" class=\"path\"/></svg><span class=\"ds-mark\" style=\"left:10%;top:70%\"></span><span class=\"ds-mark\" style=\"left:36.7%;top:43.3%\"></span><span class=\"ds-mark\" style=\"left:63.3%;top:56.7%\"></span><span class=\"ds-mark ds-mark-now\" style=\"left:90%;top:25%\"></span><div class=\"ds-line-labels\"><span style=\"left:10%\">10 nov.</span><span style=\"left:36.7%\">15 nov.</span><span style=\"left:63.3%\">20 nov.</span><span class=\"now\" style=\"left:90%\">Auj.</span></div></div>",
+      "css": ".ds-line { position: relative; width: 320px; height: 150px; padding: 8px 12px 0; background: #fbf8ef; font-family: var(--font-ui, 'Bricolage Grotesque'), system-ui, sans-serif; } .ds-line-svg { display: block; width: 100%; height: 120px; overflow: visible; } .ds-line-svg .grid { stroke: #e2d6bd; stroke-width: 1; vector-effect: non-scaling-stroke; } .ds-line-svg .base { stroke: #2a1416; stroke-width: 1.5; vector-effect: non-scaling-stroke; } .ds-line-svg .path { fill: none; stroke: #2a1416; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; } .ds-mark { position: absolute; width: 13px; height: 13px; margin: 8px 0 0 0; transform: translate(-50%, -50%); background: #2a1416; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-mark:hover, .ds-mark-now { background: #ce2c37; } .ds-line-labels { position: relative; height: 28px; font-size: 12px; color: #7a625c; } .ds-line-labels span { position: absolute; top: 0; padding-top: 14px; transform: translateX(-50%); white-space: nowrap; } .ds-line-labels span::before { content: ''; position: absolute; top: 0; left: 50%; height: 9px; border-left: 1.5px solid #2a1416; } .ds-line-labels .now { font-weight: 700; color: #a81f2a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "L'atelier de sérigraphie deux tons",
+    "overview": "Illusive Business est un outil de commerçant qui parle avec la voix de sa marque : un rouge plein (le bloc de l'emblème) posé sur un papier crème, comme une affiche tirée en deux passages d'encre. Le rouge ne décore pas, il structure : il tient le rail de navigation, l'action Scan Express et les données de fidélité. Tout le reste est papier (crème, crème clair, crème enfoncé) et encre brun-rouge très sombre. Il n'y a pas de blanc pur, pas de gris neutre, pas d'indigo.\n\nLa densité est celle d'un outil d'exploitation : rail à gauche, barre supérieure, zones de panneaux filetés. Les panneaux sont posés à plat sur le fond, séparés par des filets fins brun-rouge pâle plutôt que par des ombres. Une seule famille, Bricolage Grotesque, porte toute la hiérarchie par la graisse et la chasse (axe `wdth` resserré sur les titres et les chiffres), avec des chiffres tabulaires partout.\n\nLa signature graphique vient de l'emblème : des bandes horizontales empilées qui s'amincissent. Elle vit dans la jauge de progression vers la récompense, et seulement là ; le graphique des visites, lui, est une courbe d'encre sobre à points carrés. L'emblème et le logotype sont les fichiers fournis par l'utilisateur, jamais redessinés.",
+    "keyCharacteristics": [
+      "Deux encres de marque seulement : rouge `brand-red` et crème `brand-cream` ; le reste de la palette en dérive.",
+      "Rail rouge plein de 248px, texte et logotype crème en réserve.",
+      "Panneaux crème clair filetés, coins modestes, aucune ombre au repos.",
+      "Bricolage Grotesque seule, chiffres tabulaires, chasse resserrée pour les grands nombres.",
+      "Bandes empilées qui s'amincissent réservées à la jauge de récompense, jamais comme ornement.",
+      "Courbe des visites en trait d'encre épais à points carrés, le point courant en rouge.",
+      "Vert et ambre réservés aux statuts d'opération."
+    ],
+    "rules": [
+      {
+        "name": "La Règle des deux encres",
+        "body": "Toute couleur nouvelle doit se lire comme un état du rouge Illusive ou comme un papier ou une encre de la gamme crème/brun-rouge. Pas de blanc `#fff`, pas de gris neutre, pas de bleu.",
+        "section": "colors"
+      },
+      {
+        "name": "La Règle du statut seul",
+        "body": "Le vert et l'ambre ne servent qu'à dire un état (hausse, récompense, débit). Ils ne décorent jamais une surface ni une illustration.",
+        "section": "colors"
+      },
+      {
+        "name": "La Règle du rouge lisible",
+        "body": "Du texte rouge sur fond crème utilise `red-deep`, pas `brand-red`. Le `brand-red` porte des aplats et du texte crème en réserve.",
+        "section": "colors"
+      },
+      {
+        "name": "La Règle d'une seule voix",
+        "body": "Bricolage Grotesque est la seule famille. Aucun second caractère, aucune police système en titre.",
+        "section": "typography"
+      },
+      {
+        "name": "La Règle des chiffres alignés",
+        "body": "Tous les nombres sont tabulaires ; les grands nombres resserrent la chasse plutôt que réduire la taille.",
+        "section": "typography"
+      },
+      {
+        "name": "La Règle du papier plat",
+        "body": "Panneaux, indicateurs, listes et tableaux n'ont jamais d'ombre ; ils se séparent par un filet `rule` de 1px. L'ombre est réservée à ce qui se presse ou flotte.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** poser le rouge `brand-red` en aplat plein (rail, Scan Express, données de fidélité) avec le texte et le logo en crème en réserve.",
+      "**Do** séparer les zones par des filets `rule` de 1px sur des panneaux `panel`, sur un fond `brand-cream`.",
+      "**Do** utiliser `red-deep` pour tout texte rouge sur crème.",
+      "**Do** reprendre les bandes qui s'amincissent pour exprimer la progression vers une récompense, en compactant à 5 bandes sous 28px.",
+      "**Do** utiliser les composants `Emblem` et `Wordmark` générés depuis les SVG fournis, colorés par `currentColor`.",
+      "**Do** signaler explicitement toute donnée de démonstration."
+    ],
+    "donts": [
+      "**Don't** redessiner, retracer ou styliser l'emblème ou le logotype ; les fichiers fournis font foi.",
+      "**Don't** introduire du blanc pur, du gris neutre, de l'indigo ou une troisième couleur de marque.",
+      "**Don't** utiliser le vert ou l'ambre ailleurs que pour un statut.",
+      "**Don't** découper les indicateurs en tuiles KPI séparées avec ombres.",
+      "**Don't** ajouter une seconde famille typographique ni une police système en titre.",
+      "**Don't** donner une ombre aux panneaux, listes ou tableaux."
+    ]
+  }
+}

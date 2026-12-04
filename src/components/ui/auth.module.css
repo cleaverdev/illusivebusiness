@@ -1,0 +1,170 @@
+.screen {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.side {
+  background: var(--red);
+  color: var(--on-red);
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.emblemTile {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-s);
+  background: var(--brand-cream);
+  color: var(--brand-red);
+}
+
+.emblem {
+  width: 34px;
+  height: auto;
+}
+
+.wordmark {
+  height: 30px;
+  width: auto;
+}
+
+.space {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.86;
+}
+
+.sideTitle {
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 800;
+  font-stretch: 86%;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+
+.sideText {
+  margin-top: 14px;
+  font-size: 17px;
+  max-width: 40ch;
+  opacity: 0.92;
+}
+
+.bands {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 140px;
+}
+
+.bands span {
+  display: block;
+  background: var(--brand-cream);
+  border-radius: 1px;
+  transform-origin: left center;
+  animation: band-draw 620ms var(--ease-out) both;
+}
+
+/* Les bandes de l'emblème se tirent l'une après l'autre à l'ouverture de l'écran. */
+@keyframes band-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.transition {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.cardTitle {
+  font-size: 28px;
+  font-weight: 800;
+  font-stretch: 90%;
+  letter-spacing: -0.02em;
+}
+
+.cardText {
+  margin-top: 6px;
+  color: var(--ink-muted);
+}
+
+.body {
+  margin-top: 24px;
+}
+
+.switch {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.mobileBrand {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .screen {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    display: none;
+  }
+
+  .main {
+    align-items: flex-start;
+    padding-top: 28px;
+  }
+
+  .mobileBrand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: var(--red);
+    text-decoration: none;
+  }
+
+  .mobileBrand .emblemTile {
+    width: 40px;
+    height: 40px;
+    background: var(--red);
+    color: var(--brand-cream);
+  }
+
+  .mobileBrand .emblem {
+    width: 28px;
+  }
+
+  .mobileBrand .wordmark {
+    height: 24px;
+  }
+}

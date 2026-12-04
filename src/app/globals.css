@@ -1,0 +1,189 @@
+:root {
+  /* Marque (fichiers fournis) */
+  --brand-red: #ce2c37;
+  --brand-cream: #f5efdc;
+
+  /* Surfaces */
+  --ground: var(--brand-cream);
+  --panel: #fbf8ef;
+  --panel-sunk: #efe7cf;
+  --rule: #e2d6bd;
+  --rule-strong: #cdbd9c;
+
+  /* Encres */
+  --ink: #2a1416;
+  --ink-muted: #6e5452;
+  --ink-faint: #7a625c;
+  --on-red: var(--brand-cream);
+
+  /* Rouge de marque, états */
+  --red: var(--brand-red);
+  --red-deep: #a81f2a;
+  --red-press: #8e1822;
+  --red-tint: #f3d9d2;
+  --red-wash: #f8e7df;
+
+  /* Statuts (jamais décoratifs) */
+  --success: #2c6e3f;
+  --success-tint: #dcebd6;
+  --warning: #9a5b00;
+  --warning-tint: #f6e3bf;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --shadow-raise: 0 1px 2px rgba(42, 20, 22, 0.08), 0 4px 12px rgba(42, 20, 22, 0.06);
+  --shadow-float: 0 4px 10px rgba(142, 24, 34, 0.28), 0 12px 28px rgba(42, 20, 22, 0.18);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Mouvement : « le tirage ». Sorties brèves, arrivées posées, pression nette. */
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-press: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-press: 90ms;
+  --dur-quick: 160ms;
+  --dur-move: 240ms;
+  --dur-page-out: 140ms;
+  --dur-page-in: 420ms;
+
+  --rail-width: 248px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brand-red);
+  color: var(--brand-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+* {
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ——— Transitions de page (View Transitions) ——— */
+
+/* Le reste du document ne fond pas : seuls la page et l'indicateur de navigation bougent. */
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: page-out var(--dur-page-out) var(--ease-in) both;
+}
+
+::view-transition-new(.page-in) {
+  animation: page-in var(--dur-page-in) var(--ease-out) calc(var(--dur-page-out) * 0.6) both;
+}
+
+/* La nouvelle page arrive comme une couche d'encre tirée de haut en bas. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    clip-path: inset(0 0 22% 0);
+    filter: blur(3px);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+/* L'indicateur de la navigation glisse d'un lien à l'autre. */
+::view-transition-group(nav-indicator),
+::view-transition-group(tab-indicator) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease-spring);
+}
+
+::view-transition-old(nav-indicator),
+::view-transition-new(nav-indicator),
+::view-transition-old(tab-indicator),
+::view-transition-new(tab-indicator) {
+  height: 100%;
+  animation: none;
+}
+
+::view-transition-old(nav-indicator),
+::view-transition-old(tab-indicator) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

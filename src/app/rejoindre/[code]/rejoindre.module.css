@@ -1,0 +1,68 @@
+.screen {
+  min-height: 100dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--red);
+  color: var(--on-red);
+}
+
+.emblemTile {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-s);
+  background: var(--brand-cream);
+  color: var(--brand-red);
+}
+
+.emblem {
+  width: 24px;
+  height: auto;
+}
+
+.wordmark {
+  height: 22px;
+  width: auto;
+}
+
+.main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px 18px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 420px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+}
