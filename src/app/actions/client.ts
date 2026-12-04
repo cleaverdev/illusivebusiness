@@ -8,7 +8,9 @@ import { audit } from "@/lib/audit";
 import { destroySession, MIN_PASSWORD } from "@/lib/auth";
 import { getClientSession } from "@/lib/client";
 import { hashPassword, verifyPassword } from "@/lib/crypto";
-import { db, transaction } from "@/lib/db";
+import { db } from "@/lib/db";
+import { joinProgram } from "@/lib/join";
+import { deleteAccount } from "@/lib/account";
 import { clientIp } from "@/lib/request";
 import { issueLiveToken } from "@/lib/scan";
 import { pushPassUpdates } from "@/lib/wallet/apns";
@@ -18,55 +20,19 @@ export async function joinProgramAction(_: FormState, fd: FormData): Promise<For
   const code = String(fd.get("code") ?? "");
   const programId = String(fd.get("programId") ?? "");
   const session = await getClientSession(`/rejoindre/${code}`);
-  if (!/^[0-9a-f-]{36}$/.test(programId)) return { error: "Carte introuvable." };
+  const result = await joinProgram(session.user.id, session.customerId, code, programId);
+  if (!result.ok) return { error: result.error };
+  redirect(`/client/cartes/${result.membershipId}?nouvelle=1`);
+}
 
-  const result = await transaction(async (client) => {
-    const { rows } = await client.query(
-      `select p.id, p.establishment_id, pl.max_customers, m.subscription_status, m.trial_ends_at
-         from programs p
-         join establishments e on e.id = p.establishment_id
-         join merchants m on m.id = e.merchant_id
-         join plans pl on pl.code = m.plan_code
-        where p.id = $1 and e.join_code = $2 and p.status = 'published'
-        for update of p`,
-      [programId, code],
-    );
-    const p = rows[0];
-    if (!p) return { error: "Cette carte n'est plus disponible." };
-    const active =
-      p.subscription_status === "active" || p.subscription_status === "past_due" || (p.subscription_status === "trialing" && p.trial_ends_at > new Date());
-    if (!active) return { error: "Ce commerce n'accepte pas de nouvelles inscriptions pour le moment." };
-
-    const { rows: existing } = await client.query(
-      "select id, revoked_at from memberships where program_id = $1 and customer_id = $2",
-      [programId, session.customerId],
-    );
-    if (existing[0]) {
-      if (existing[0].revoked_at) {
-        // Retour d'un client : sa carte et son historique sont restaurés.
-        await client.query("update memberships set revoked_at = null, updated_at = now() where id = $1", [existing[0].id]);
-      }
-      return { id: existing[0].id as string };
-    }
-
-    if (p.max_customers !== null) {
-      const { rows: count } = await client.query(
-        `select count(distinct m.customer_id)::int as n from memberships m join programs pr on pr.id = m.program_id
-          where pr.establishment_id = $1 and m.revoked_at is null`,
-        [p.establishment_id],
-      );
-      if (count[0].n >= p.max_customers) return { error: "Ce commerce a atteint son nombre maximal de clients." };
-    }
-    const { rows: created } = await client.query(
-      "insert into memberships (program_id, customer_id) values ($1, $2) returning id",
-      [programId, session.customerId],
-    );
-    await audit({ userId: session.user.id, establishmentId: p.establishment_id, action: "customer.join", details: { programId }, ip: await clientIp() }, client);
-    return { id: created[0].id as string };
-  });
-
-  if ("error" in result) return { error: result.error };
-  redirect(`/client/cartes/${result.id}?nouvelle=1`);
+/** Suppression définitive du compte, après confirmation du mot de passe. */
+export async function deleteAccountAction(_: FormState, fd: FormData): Promise<FormState> {
+  const session = await getClientSession();
+  if (String(fd.get("confirm") ?? "") !== "SUPPRIMER") return { error: "Écrivez SUPPRIMER pour confirmer." };
+  const result = await deleteAccount(session.user.id, String(fd.get("password") ?? ""));
+  if (!result.ok) return { error: result.error };
+  await destroySession();
+  redirect("/?compte=supprime");
 }
 
 /** QR à usage unique pour présenter la carte au comptoir (valable 2 minutes). */

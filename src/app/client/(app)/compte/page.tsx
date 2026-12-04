@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { logoutAction } from "@/app/actions/auth";
-import { changePasswordAction, updateProfileAction } from "@/app/actions/client";
+import { changePasswordAction, deleteAccountAction, updateProfileAction } from "@/app/actions/client";
 import { ActionForm, Field, SubmitButton } from "@/components/ui/Form";
 import ui from "@/components/ui/ui.module.css";
 import { getClientSession } from "@/lib/client";
@@ -58,6 +58,28 @@ export default async function Account() {
           </Field>
           <div className={ui.actions}>
             <SubmitButton variant="buttonSecondary">Changer le mot de passe</SubmitButton>
+          </div>
+        </ActionForm>
+      </section>
+
+      <section className={ui.panel}>
+        <h2 className={ui.panelTitle} style={{ marginBottom: 6 }}>
+          Supprimer mon compte
+        </h2>
+        <p className={ui.muted} style={{ marginBottom: 12 }}>
+          Votre profil, vos cartes et leur historique sont effacés définitivement. Les commerces ne verront plus votre nom. Cette action est irréversible.
+        </p>
+        <ActionForm action={deleteAccountAction}>
+          <Field label="Mot de passe">
+            <input className={ui.input} type="password" name="password" autoComplete="current-password" required />
+          </Field>
+          <Field label="Écrivez SUPPRIMER pour confirmer">
+            <input className={ui.input} name="confirm" autoComplete="off" autoCapitalize="characters" pattern="SUPPRIMER" required />
+          </Field>
+          <div className={ui.actions}>
+            <SubmitButton variant="buttonDanger" pending="Suppression…">
+              Supprimer définitivement
+            </SubmitButton>
           </div>
         </ActionForm>
       </section>

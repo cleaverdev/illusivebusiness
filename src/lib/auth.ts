@@ -34,6 +34,35 @@ export async function createSession(userId: string) {
   });
 }
 
+/** Session de l'app iPhone : le jeton est renvoyé à l'app (en-tête Authorization), pas dans un cookie. */
+export async function createAppSession(userId: string) {
+  const token = randomToken(32);
+  await db.query(
+    "insert into sessions (id, user_id, expires_at, user_agent, ip) values ($1, $2, now() + interval '180 days', $3, $4)",
+    [sha256(token), userId, await userAgent(), await clientIp()],
+  );
+  return token;
+}
+
+/** Utilisateur d'un jeton d'app (« Authorization: Bearer … »), ou null. */
+export async function userFromBearer(req: Request): Promise<(User & { token: string }) | null> {
+  const match = /^Bearer ([A-Za-z0-9_-]{20,100})$/.exec(req.headers.get("authorization") ?? "");
+  if (!match) return null;
+  const { rows } = await db.query(
+    `select u.id, u.email, u.first_name, u.last_name, u.is_admin
+       from sessions s join users u on u.id = s.user_id
+      where s.id = $1 and s.expires_at > now()`,
+    [sha256(match[1])],
+  );
+  const row = rows[0];
+  if (!row) return null;
+  return { id: row.id, email: row.email, firstName: row.first_name, lastName: row.last_name, isAdmin: row.is_admin, token: match[1] };
+}
+
+export async function revokeAppSession(token: string) {
+  await db.query("delete from sessions where id = $1", [sha256(token)]);
+}
+
 export async function destroySession() {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
