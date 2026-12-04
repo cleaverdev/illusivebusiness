@@ -11,9 +11,22 @@ function createPool() {
   return new Pool({ connectionString, max: 10 });
 }
 
-/** Pool PostgreSQL partagé (réutilisé entre les rechargements à chaud en développement). */
-export const db = globalForDb.illusivePool ?? createPool();
-if (process.env.NODE_ENV !== "production") globalForDb.illusivePool = db;
+function getPool(): Pool {
+  if (!globalForDb.illusivePool) globalForDb.illusivePool = createPool();
+  return globalForDb.illusivePool;
+}
+
+/**
+ * Pool PostgreSQL partagé, créé à la première requête seulement : la compilation
+ * (next build) ne se connecte pas à la base et n'a pas besoin de DATABASE_URL.
+ */
+export const db = new Proxy({} as Pool, {
+  get(_target, prop) {
+    const pool = getPool();
+    const value = Reflect.get(pool, prop, pool);
+    return typeof value === "function" ? value.bind(pool) : value;
+  },
+});
 
 export type Queryable = Pick<PoolClient, "query">;
 
