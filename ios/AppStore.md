@@ -65,7 +65,7 @@ fidélité,commerçant,tampons,points,caisse,scanner,client,café,boulangerie,co
 
 ## Captures d'écran
 
-iPhone 6,9 pouces (1320 × 2868) : `ios/AppStoreScreenshots/merchant/`. Les anciennes captures (app client) ne servent plus.
+iPhone 6,9 pouces (1320 × 2868) : `ios/AppStoreScreenshots/merchant/` ; format accepté par App Store Connect (1206 × 2622) : `ios/AppStoreScreenshots/merchant/6.3/`. Les anciennes captures (app client) ne servent plus.
 
 ## Informations pour la vérification (App Review)
 
