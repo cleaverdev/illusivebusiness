@@ -33,7 +33,7 @@ export const PERMISSION_LABEL: Record<Permission, string> = {
   "operations.read": "Voir les opérations",
   "stats.read": "Voir les statistiques",
   "staff.manage": "Gérer l'équipe",
-  "settings.manage": "Réglages et abonnement",
+  "settings.manage": "Réglages de l'établissement",
 };
 
 /** Le responsable a tout sauf la facturation et l'équipe (réservées au propriétaire). */
@@ -61,7 +61,18 @@ export interface BusinessSession {
   role: StaffRole;
   permissions: Set<Permission>;
   merchantId: string;
-  establishment: { id: string; name: string; city: string | null; address: string | null; phone: string | null; joinCode: string };
+  establishment: {
+    id: string;
+    name: string;
+    city: string | null;
+    address: string | null;
+    phone: string | null;
+    joinCode: string;
+    /** Rappel de proximité Apple Wallet : position confirmée par le commerçant et message (null = désactivé). */
+    latitude: number | null;
+    longitude: number | null;
+    nearbyMessage: string | null;
+  };
   establishments: { id: string; name: string }[];
   billing: Billing;
 }
@@ -91,16 +102,14 @@ export function billingFrom(row: Record<string, unknown>): Billing {
 }
 
 /**
- * Membre du personnel connecté, pour l'établissement choisi.
- * Sans session : page de connexion. Sans établissement : création de l'établissement.
+ * Membre du personnel pour un utilisateur donné et l'établissement choisi (le premier par défaut).
+ * Null si l'utilisateur n'a aucun établissement. Sert au site (cookie) et à l'app iPhone (jeton).
  */
-export const getBusinessSession = cache(async (): Promise<BusinessSession> => {
-  const user = await getCurrentUser();
-  if (!user) redirect("/business/connexion");
-
+export async function loadBusinessSession(user: User, chosen?: string | null): Promise<BusinessSession | null> {
   const { rows } = await db.query(
     `select s.id as staff_id, s.role, s.permissions,
             e.id as establishment_id, e.name as establishment_name, e.city, e.address, e.phone, e.join_code,
+            e.latitude, e.longitude, e.nearby_message,
             m.id as merchant_id, m.plan_code, m.subscription_status, m.trial_ends_at, m.current_period_end,
             p.name as plan_name, p.max_establishments, p.max_programs, p.max_staff, p.max_customers, p.apple_wallet
        from staff_members s
@@ -111,9 +120,8 @@ export const getBusinessSession = cache(async (): Promise<BusinessSession> => {
       order by e.created_at`,
     [user.id],
   );
-  if (rows.length === 0) redirect("/business/inscription/etablissement");
+  if (rows.length === 0) return null;
 
-  const chosen = (await cookies()).get(ETAB_COOKIE)?.value;
   const row = rows.find((r) => r.establishment_id === chosen) ?? rows[0];
   const role = row.role as StaffRole;
 
@@ -134,10 +142,25 @@ export const getBusinessSession = cache(async (): Promise<BusinessSession> => {
       address: row.address,
       phone: row.phone,
       joinCode: row.join_code,
+      latitude: row.latitude as number | null,
+      longitude: row.longitude as number | null,
+      nearbyMessage: row.nearby_message as string | null,
     },
     establishments: rows.map((r) => ({ id: r.establishment_id, name: r.establishment_name })),
     billing: billingFrom(row),
   };
+}
+
+/**
+ * Membre du personnel connecté, pour l'établissement choisi.
+ * Sans session : page de connexion. Sans établissement : création de l'établissement.
+ */
+export const getBusinessSession = cache(async (): Promise<BusinessSession> => {
+  const user = await getCurrentUser();
+  if (!user) redirect("/business/connexion");
+  const session = await loadBusinessSession(user, (await cookies()).get(ETAB_COOKIE)?.value);
+  if (!session) redirect("/business/inscription/etablissement");
+  return session;
 });
 
 export async function setActiveEstablishment(id: string) {
@@ -148,12 +171,16 @@ export class PermissionError extends Error {}
 
 /** À appeler dans chaque action serveur : la vérification ne repose jamais sur l'interface. */
 export async function requirePermission(permission: Permission, opts: { operate?: boolean } = {}) {
-  const session = await getBusinessSession();
+  return checkPermission(await getBusinessSession(), permission, opts);
+}
+
+/** Vérifie une autorisation sur une session déjà chargée (site ou app iPhone). */
+export function checkPermission(session: BusinessSession, permission: Permission, opts: { operate?: boolean } = {}) {
   if (!session.permissions.has(permission)) {
     throw new PermissionError("Vous n'avez pas l'autorisation d'effectuer cette action.");
   }
   if (opts.operate && !session.billing.canOperate) {
-    throw new PermissionError("Votre abonnement est inactif : l'établissement est en lecture seule.");
+    throw new PermissionError("L'établissement est en lecture seule : cette action est suspendue.");
   }
   return session;
 }

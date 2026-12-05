@@ -1,0 +1,49 @@
+Dernière mise à jour : 4 décembre 2026.
+
+1. Qui sommes-nous
+Illusive (le site illusivebusiness.vercel.app et l'application iPhone « Illusive ») est édité par Visionare, micro-entreprise dirigée par Evan Tranchart (SIRET 133 081 778 00010), 93 chemin les Hauts de Combelles, 73610 Aiguebelette-le-Lac, France. Contact : contact@visionare.fr.
+Visionare est responsable du traitement des données décrites ici.
+
+2. Les données que nous collectons
+Compte : prénom, nom, adresse e-mail, mot de passe (enregistré uniquement sous forme d'empreinte chiffrée, jamais en clair) et, si vous le renseignez, numéro de téléphone.
+Cartes de fidélité : les cartes que vous ajoutez, votre solde (tampons ou points), la date de vos passages et l'historique des opérations faites par le commerce.
+Commerçants : nom du commerce, ville, membres de l'équipe et, pour l'abonnement, les informations de facturation traitées par notre prestataire de paiement.
+Sécurité : adresse IP et date des connexions et des actions sensibles, pour protéger les comptes contre la fraude.
+Caméra : l'application utilise la caméra uniquement pour lire le QR code de l'affiche d'un commerce. L'image est analysée sur votre téléphone et n'est jamais envoyée ni conservée.
+Nous n'utilisons ni publicité, ni outil de mesure d'audience, ni suivi entre applications ou sites. Nous ne vendons aucune donnée.
+
+3. Pourquoi nous les utilisons
+- Créer et sécuriser votre compte (exécution du contrat).
+- Faire fonctionner vos cartes de fidélité : ajout d'une carte, validation des passages au comptoir, calcul des récompenses, mise à jour de la carte Apple Wallet (exécution du contrat).
+- Prévenir la fraude et les abus (intérêt légitime).
+- Facturer l'abonnement des commerçants (exécution du contrat et obligations légales).
+
+4. Qui peut voir vos données
+Chaque commerce dont vous avez ajouté la carte voit votre prénom, votre nom, votre e-mail, votre téléphone si vous l'avez indiqué, ainsi que votre solde et votre historique sur sa propre carte. Il ne voit jamais vos cartes chez d'autres commerces.
+Nos prestataires techniques, qui agissent uniquement sur nos instructions :
+- Vercel Inc. (hébergement du site et du serveur) ;
+- Supabase Inc. (base de données, hébergée dans l'Union européenne, en Irlande) ;
+- Stripe (paiement des abonnements des commerçants) ;
+- Apple (mise à jour des cartes ajoutées à Apple Wallet).
+Certains de ces prestataires sont établis aux États-Unis. Les transferts sont encadrés par le Data Privacy Framework UE–États-Unis ou par les clauses contractuelles types de la Commission européenne.
+
+5. Combien de temps nous les gardons
+Vos données de compte et de cartes sont conservées tant que votre compte existe. Quand vous supprimez votre compte, votre profil, vos cartes et leur historique sont effacés immédiatement. Seule une trace technique de la suppression (date et adresse IP de la demande, sans votre nom ni votre e-mail) est gardée dans le journal de sécurité. Le journal des tentatives de connexion (e-mail saisi, adresse IP, date) est conservé pour protéger les comptes contre les tentatives d'intrusion.
+Les sessions de connexion expirent après 180 jours au plus. Les données de facturation des commerçants sont conservées 10 ans, comme l'exige la loi.
+
+6. Vos droits
+Vous pouvez accéder à vos données, les corriger, les supprimer, vous opposer à leur traitement, en demander la limitation ou la portabilité.
+- Modifier votre profil : onglet « Compte » de l'application ou espace client du site.
+- Supprimer votre compte : onglet « Compte », puis « Supprimer mon compte ».
+- Retirer une carte : ouvrez la carte, puis « Retirer cette carte ».
+Pour toute autre demande, écrivez à contact@visionare.fr. Nous répondons dans un délai d'un mois.
+Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (www.cnil.fr).
+
+7. Cookies
+Le site utilise uniquement des cookies nécessaires à son fonctionnement : le cookie de connexion et, pour les commerçants, le cookie qui retient l'établissement choisi. Aucun cookie publicitaire ou de mesure d'audience n'est utilisé.
+
+8. Sécurité
+Les échanges sont chiffrés (HTTPS). Les QR codes présentés au comptoir sont à usage unique et vérifiés par notre serveur : un QR code ne permet pas à lui seul de modifier un solde.
+
+9. Modifications
+Si cette politique change, la date en haut de la page est mise à jour. En cas de changement important, nous vous prévenons dans l'application ou par e-mail.

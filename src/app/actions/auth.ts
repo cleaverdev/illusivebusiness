@@ -4,10 +4,9 @@ import { redirect } from "next/navigation";
 import { audit } from "@/lib/audit";
 import { authenticate, createSession, destroySession, getCurrentUser, registerUser, safeNext } from "@/lib/auth";
 import type { FormState } from "@/components/ui/Form";
-import { sha256, shortCode } from "@/lib/crypto";
+import { sha256 } from "@/lib/crypto";
 import { db, transaction } from "@/lib/db";
-import { trialSettings } from "@/lib/platform";
-import { clientIp } from "@/lib/request";
+import { createMerchant } from "@/lib/merchants";
 
 const str = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
 
@@ -26,29 +25,6 @@ export async function logoutAction(fd: FormData) {
 }
 
 // ——— Illusive Business ———
-
-async function createMerchant(userId: string, input: { business: string; city: string }) {
-  const trial = await trialSettings();
-  return transaction(async (client) => {
-    const { rows: merchant } = await client.query(
-      `insert into merchants (name, plan_code, subscription_status, trial_ends_at)
-       values ($1, $2, 'trialing', now() + make_interval(days => $3)) returning id`,
-      [input.business, trial.plan, trial.days],
-    );
-    const { rows: etab } = await client.query(
-      "insert into establishments (merchant_id, name, city, join_code) values ($1, $2, $3, $4) returning id",
-      [merchant[0].id, input.business, input.city || null, shortCode(8)],
-    );
-    await client.query(
-      "insert into staff_members (establishment_id, user_id, role) values ($1, $2, 'owner')",
-      [etab[0].id, userId],
-    );
-    await audit(
-      { userId, establishmentId: etab[0].id, action: "merchant.create", details: { trialDays: trial.days, plan: trial.plan }, ip: await clientIp() },
-      client,
-    );
-  });
-}
 
 export async function businessSignupAction(_: FormState, fd: FormData): Promise<FormState> {
   const business = str(fd, "business");

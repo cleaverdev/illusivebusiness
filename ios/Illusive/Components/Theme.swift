@@ -1,3 +1,4 @@
+import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 /// Couleurs Illusive : crème et rouge de la marque, encre brun-rouge.
@@ -34,25 +35,31 @@ extension Font {
 
 struct PrimaryButtonStyle: ButtonStyle {
     var tint: Color = .brandRed
+    var label: Color = .cream
+    var pressed: Color = .redDeep
+    @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .foregroundStyle(Color.cream)
-            .background(configuration.isPressed ? Color.redDeep : tint, in: .rect(cornerRadius: 12))
+            .frame(maxWidth: .infinity, minHeight: 54)
+            .foregroundStyle(label)
+            .background(configuration.isPressed ? pressed : tint, in: .rect(cornerRadius: 14))
+            .opacity(isEnabled ? 1 : 0.4)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }
 
 struct SecondaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .opacity(isEnabled ? 1 : 0.4)
             .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 52)
+            .frame(maxWidth: .infinity, minHeight: 54)
             .foregroundStyle(Color.ink)
-            .background(configuration.isPressed ? Color.panelSunk : Color.panel, in: .rect(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.rule, lineWidth: 1))
+            .background(configuration.isPressed ? Color.panelSunk : Color.panel, in: .rect(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.rule, lineWidth: 1))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
     }
@@ -101,4 +108,24 @@ struct Panel<Content: View>: View {
         .background(Color.panel, in: .rect(cornerRadius: 14))
         .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.rule, lineWidth: 1))
     }
+}
+
+/// QR code généré sur l'appareil.
+enum QRCode {
+    static func image(_ text: String) -> UIImage? {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(text.utf8)
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: 10, y: 10)),
+              let cg = CIContext().createCGImage(output, from: output.extent) else { return nil }
+        return UIImage(cgImage: cg)
+    }
+}
+
+/// Retour haptique léger, sans dépendre d'une vue.
+@MainActor
+enum Haptics {
+    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+    static func warning() { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
+    static func tap() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
 }

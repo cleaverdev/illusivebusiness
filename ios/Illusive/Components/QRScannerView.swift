@@ -1,9 +1,9 @@
 import AVFoundation
 import SwiftUI
 
-/// Caméra qui lit le QR de l'affiche d'un commerce. Ne lit que les QR, et s'arrête au premier code valide.
+/// Caméra qui lit le QR de la carte d’un client. Ne lit que les QR, et s’arrête au premier code valide.
 struct QRScannerView: UIViewControllerRepresentable {
-    /// Renvoie false si le code n'est pas une affiche Illusive : la lecture reprend.
+    /// Renvoie false si le code n’est pas une carte Illusive : la lecture reprend.
     var onCode: (String) -> Bool
 
     func makeUIViewController(context: Context) -> ScannerController {

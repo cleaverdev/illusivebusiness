@@ -1,0 +1,45 @@
+Dernière mise à jour : 4 décembre 2026.
+
+1. Éditeur
+Illusive (le site illusivebusiness.vercel.app et l'application iPhone « Illusive ») est édité par Visionare, micro-entreprise dirigée par Evan Tranchart (SIRET 133 081 778 00010), 93 chemin les Hauts de Combelles, 73610 Aiguebelette-le-Lac, France. Contact : contact@visionare.fr.
+Directeur de la publication : Evan Tranchart.
+Hébergement : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.
+
+2. Le service
+Illusive permet aux commerces de proposer des cartes de fidélité numériques (tampons ou points) et à leurs clients de les conserver dans l'application ou dans Apple Wallet, puis de les présenter au comptoir.
+En créant un compte, vous acceptez les présentes conditions.
+
+3. Votre compte
+Vous devez fournir des informations exactes et garder votre mot de passe secret. Vous êtes responsable de l'utilisation de votre compte. Vous pouvez le supprimer à tout moment depuis l'onglet « Compte » de l'application ou depuis l'espace client du site.
+
+4. Pour les clients
+L'application est gratuite pour les clients.
+Les récompenses, leurs conditions et leur durée sont fixées par chaque commerce, qui est seul responsable de son programme de fidélité et de leur remise. Visionare n'est pas partie à la relation entre vous et le commerce.
+Un commerce peut modifier ou arrêter son programme. Dans ce cas, votre historique reste consultable.
+Il est interdit de tenter d'obtenir des tampons, des points ou des récompenses de manière frauduleuse, par exemple en réutilisant ou en falsifiant un QR code.
+
+5. Pour les commerçants
+L'espace Illusive Business est proposé sous forme d'abonnement, après une période d'essai éventuelle. Les formules, leurs prix et leurs limites sont indiqués dans l'espace commerçant au moment de la souscription.
+Le commerçant est responsable des programmes qu'il publie, des récompenses qu'il promet et de l'utilisation qu'il fait des données de ses clients, qu'il ne peut utiliser que pour son programme de fidélité.
+L'abonnement peut être résilié à tout moment depuis l'espace commerçant ; il prend fin à l'issue de la période déjà payée.
+
+6. Disponibilité
+Nous faisons notre possible pour que le service soit disponible en permanence, sans pouvoir le garantir. Le service peut être interrompu pour maintenance ou en cas de problème technique.
+
+7. Responsabilité
+Visionare ne peut être tenue responsable des récompenses promises par un commerce, ni des dommages indirects liés à l'utilisation du service. Rien dans ces conditions ne limite les droits que la loi accorde aux consommateurs.
+
+8. Suspension
+Nous pouvons suspendre ou fermer un compte en cas de fraude, d'abus ou de non-respect de ces conditions, après vous en avoir informé sauf urgence.
+
+9. Données personnelles
+Le traitement de vos données est décrit dans la politique de confidentialité : https://illusivebusiness.vercel.app/confidentialite
+
+10. Propriété intellectuelle
+La marque Illusive, son logo, le site et l'application sont la propriété de Visionare. Les noms, logos et contenus des commerces restent la propriété de chaque commerce.
+
+11. Modifications
+Ces conditions peuvent évoluer. La date en haut de la page est alors mise à jour ; en cas de changement important, vous en êtes informé avant son entrée en vigueur.
+
+12. Droit applicable et litiges
+Ces conditions sont soumises au droit français. En cas de litige, contactez-nous d'abord à contact@visionare.fr. Si vous êtes consommateur, vous pouvez recourir gratuitement à un médiateur de la consommation, ou saisir le tribunal compétent.

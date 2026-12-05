@@ -18,7 +18,15 @@ export interface MembershipCard {
   pointsPerEuro: number | null;
   balance: number;
   design: CardDesign;
-  establishment: { id: string; name: string; address: string | null; city: string | null; phone: string | null };
+  establishment: {
+    id: string;
+    name: string;
+    address: string | null;
+    city: string | null;
+    phone: string | null;
+    /** Rappel de proximité : présent seulement si position et message sont renseignés. */
+    nearby: { latitude: number; longitude: number; message: string } | null;
+  };
   passSerial: string;
   passAuthToken: string;
   joinedAt: string;
@@ -33,7 +41,7 @@ const SELECT = `
          m.pass_serial, m.pass_auth_token,
          p.id as program_id, p.status as program_status, p.kind,
          v.name, v.description, v.reward_label, v.terms, v.stamps_required, v.points_required, v.points_per_euro, v.design,
-         e.id as establishment_id, e.name as establishment_name, e.address, e.city, e.phone,
+         e.id as establishment_id, e.name as establishment_name, e.address, e.city, e.phone, e.latitude, e.longitude, e.nearby_message,
          u.first_name || ' ' || u.last_name as customer_name,
          pl.apple_wallet
     from memberships m
@@ -68,6 +76,10 @@ function cardFrom(r: Record<string, unknown>): MembershipCard {
       address: r.address as string | null,
       city: r.city as string | null,
       phone: r.phone as string | null,
+      nearby:
+        r.latitude !== null && r.longitude !== null && r.nearby_message
+          ? { latitude: r.latitude as number, longitude: r.longitude as number, message: r.nearby_message as string }
+          : null,
     },
     passSerial: r.pass_serial as string,
     passAuthToken: r.pass_auth_token as string,

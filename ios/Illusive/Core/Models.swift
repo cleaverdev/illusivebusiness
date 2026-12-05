@@ -1,97 +1,170 @@
 import Foundation
 
-struct User: Codable, Equatable {
+struct BusinessUser: Codable, Equatable {
     var id: String
     var email: String
     var firstName: String
     var lastName: String
-    var phone: String?
-}
-
-struct CardDesign: Codable, Hashable {
-    var background: String
-    var foreground: String
-    var label: String
-    var stampShape: String
-    var logoText: String
-    var logoUrl: URL?
-    var stripUrl: URL?
 }
 
 struct Establishment: Codable, Hashable {
     var id: String
     var name: String
-    var address: String?
     var city: String?
+    var address: String?
     var phone: String?
+    var joinCode: String
+    var joinUrl: URL
+    /// Rappel de proximité Apple Wallet (message nil = désactivé).
+    var latitude: Double?
+    var longitude: Double?
+    var nearbyMessage: String?
 }
 
-struct Card: Codable, Identifiable, Hashable {
+struct EstablishmentRef: Codable, Hashable, Identifiable {
     var id: String
-    var kind: String
     var name: String
-    var description: String
-    var rewardLabel: String
-    var terms: String
-    var required: Int
-    var balance: Int
-    var active: Bool
-    var walletAvailable: Bool
-    var joinedAt: Date
-    var lastVisitAt: Date?
-    var establishment: Establishment
-    var design: CardDesign
-
-    var isStamps: Bool { kind == "stamps" }
-    var rewardReady: Bool { balance >= required }
-    var remaining: Int { max(0, required - balance) }
 }
 
-struct HistoryItem: Codable, Identifiable, Hashable {
-    var id: String
-    var kind: String
-    var amount: Int
-    var createdAt: Date
+/// Commerçant connecté : profil, établissement choisi et droits (vérifiés de nouveau par le serveur).
+struct Business: Codable, Equatable {
+    var user: BusinessUser
+    var role: String
+    var permissions: [String]
+    var canOperate: Bool
+    var establishment: Establishment
+    var establishments: [EstablishmentRef]
+    var publishedPrograms: Int
 
-    var label: String {
-        switch kind {
-        case "stamp_add": return amount > 1 ? "+\(amount) tampons" : "+1 tampon"
-        case "points_credit": return "+\(amount) points"
-        case "points_debit": return "−\(amount) points"
-        case "reward_redeem": return "Récompense obtenue"
-        default: return kind
+    func can(_ permission: String) -> Bool { permissions.contains(permission) }
+    var roleLabel: String {
+        switch role {
+        case "owner": "Propriétaire"
+        case "manager": "Responsable"
+        default: "Employé"
         }
     }
 }
 
-struct CardDetail: Codable {
-    var card: Card
-    var history: [HistoryItem]
+struct Metric: Codable, Hashable {
+    var value: Double
+    var previous: Double
 }
 
-struct LiveCode: Codable {
-    var code: String
-    var expiresInSeconds: Int
+struct DailyVisits: Codable, Hashable, Identifiable {
+    var day: String
+    var visits: Int
+    var id: String { day }
 }
 
-struct JoinProgram: Codable, Identifiable, Hashable {
+struct Operation: Codable, Hashable, Identifiable {
     var id: String
+    var createdAt: Date
+    var customerId: String?
+    var customerName: String?
+    var programName: String?
     var kind: String
-    var name: String
-    var description: String
-    var rewardLabel: String
+    var amount: Int
+    var balanceAfter: Int?
+    var staffName: String?
+
+    var label: String {
+        switch kind {
+        case "stamp_add": "+\(amount) tampon\(amount > 1 ? "s" : "")"
+        case "points_credit": "+\(amount) point\(amount > 1 ? "s" : "")"
+        case "points_debit": "−\(amount) point\(amount > 1 ? "s" : "")"
+        case "reward_redeem": "Récompense remise"
+        default: kind
+        }
+    }
+
+    var symbol: String { kind == "reward_redeem" ? "gift.fill" : "plus.circle.fill" }
+}
+
+struct Dashboard: Codable, Equatable {
+    var periodDays: Int
+    var publishedPrograms: Int
+    var visits: Metric
+    var activeCustomers: Metric
+    var rewardsRedeemed: Metric
+    var dailyVisits: [DailyVisits]
+    var rewardsReadyCount: Int
+    var recentOperations: [Operation]
+}
+
+/// Carte lue au comptoir (étape 1). Aucun solde n'a encore changé.
+struct ScanCard: Codable, Equatable {
+    var intentId: String
+    var customerName: String
+    var programName: String
+    var kind: String
+    var balance: Int
     var required: Int
-    var membershipId: String?
-    var design: CardDesign
+    var rewardLabel: String
+    var pointsPerEuro: Double?
+    var rewardReady: Bool
 }
 
-struct JoinInfo: Codable {
-    struct Place: Codable { var name: String; var city: String? }
-    var establishment: Place
-    var programs: [JoinProgram]
+struct ApplyResult: Codable, Equatable {
+    var balance: Int
+    var required: Int
+    var kind: String
+    var summary: String
+    /// Pour annuler ce passage tout de suite après (erreur au comptoir).
+    var intentId: String?
+    var undoSeconds: Int?
 }
 
-struct AuthResponse: Codable {
-    var token: String
-    var user: User
+struct CustomerRow: Codable, Hashable, Identifiable {
+    var id: String
+    var name: String
+    var email: String
+    var cards: Int
+    var visits: Int
+    var lastVisitAt: Date?
+    var joinedAt: Date
+    var rewardReady: Bool
+}
+
+struct CustomerMembership: Codable, Hashable, Identifiable {
+    var id: String
+    var programName: String
+    var programStatus: String
+    var kind: String
+    var balance: Int
+    var required: Int
+    var rewardLabel: String
+    var joinedAt: Date
+    var lastVisitAt: Date?
+    var revokedAt: Date?
+}
+
+struct CustomerDetail: Codable, Hashable {
+    var id: String
+    var name: String
+    var email: String
+    var phone: String?
+    var memberships: [CustomerMembership]
+    var history: [Operation]
+}
+
+/// Réponses de l'accueil : qui, quel commerce, comment vous nous avez connus.
+struct OnboardingAnswers {
+    var firstName = ""
+    var lastName = ""
+    var business = ""
+    var city = ""
+    var businessType: String?
+    var referralSource: String?
+    var email = ""
+    var password = ""
+    var acceptTerms = false
+
+    var payload: [String: Any] {
+        [
+            "firstName": firstName, "lastName": lastName, "business": business, "city": city,
+            "businessType": businessType ?? NSNull(), "referralSource": referralSource ?? NSNull(),
+            "email": email, "password": password, "acceptTerms": acceptTerms,
+        ]
+    }
 }

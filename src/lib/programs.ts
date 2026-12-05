@@ -132,7 +132,7 @@ export async function createProgram(session: BusinessSession, kind: ProgramKind,
   const limit = session.billing.limits.programs;
   return transaction(async (client) => {
     if (limit !== null && (await countActivePrograms(client, session.establishment.id)) >= limit) {
-      throw new CardError(`Votre formule ${session.billing.planName} permet ${limit} carte(s) active(s). Archivez une carte ou changez de formule.`);
+      throw new CardError(`Votre compte est limité à ${limit} carte(s) active(s). Archivez une carte pour en publier une autre.`);
     }
     const { rows } = await client.query(
       "insert into programs (establishment_id, kind) values ($1, $2) returning id",
@@ -229,7 +229,7 @@ export async function duplicateProgram(session: BusinessSession, programId: stri
   const limit = session.billing.limits.programs;
   return transaction(async (client) => {
     if (limit !== null && (await countActivePrograms(client, session.establishment.id)) >= limit) {
-      throw new CardError(`Votre formule ${session.billing.planName} permet ${limit} carte(s) active(s).`);
+      throw new CardError(`Votre compte est limité à ${limit} carte(s) active(s).`);
     }
     const { rows } = await client.query(
       "insert into programs (establishment_id, kind, duplicated_from) values ($1, $2, $3) returning id",
@@ -264,7 +264,7 @@ export async function setArchived(session: BusinessSession, programId: string, a
   if (!archived) {
     const limit = session.billing.limits.programs;
     if (limit !== null && (await countActivePrograms(db, session.establishment.id)) >= limit) {
-      throw new CardError(`Votre formule ${session.billing.planName} permet ${limit} carte(s) active(s).`);
+      throw new CardError(`Votre compte est limité à ${limit} carte(s) active(s).`);
     }
   }
   await db.query(

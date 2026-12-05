@@ -11,3 +11,10 @@ enum Config {
     static var privacyURL: URL { baseURL.appending(path: "confidentialite") }
     static var termsURL: URL { baseURL.appending(path: "conditions") }
 }
+
+extension Config {
+    /// Pages de l'espace commerçant du site (création des cartes, affiche, équipe).
+    static var businessURL: URL { baseURL.appending(path: "business") }
+    static var newCardURL: URL { baseURL.appending(path: "business/cartes/nouvelle") }
+    static var posterURL: URL { baseURL.appending(path: "business/reglages/affiche") }
+}

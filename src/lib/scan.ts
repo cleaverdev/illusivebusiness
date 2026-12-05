@@ -292,3 +292,71 @@ export async function applyScan(session: BusinessSession, action: ScanAction): P
     throw error;
   }
 }
+
+// ——— Annulation d'une erreur au comptoir ———
+
+/** Délai pendant lequel l'employé peut annuler le passage qu'il vient de valider. */
+export const UNDO_WINDOW_SECONDS = 120;
+
+export type UndoResult = { ok: true; membershipId: string; balance: number } | { ok: false; error: string };
+
+/**
+ * Annule un passage qui vient d'être validé (tampon en trop, mauvais client…). Réservé à l'employé qui l'a
+ * validé, dans les 2 minutes, et seulement si rien d'autre n'a été enregistré sur cette carte depuis :
+ * le solde revient exactement à sa valeur d'avant. Les opérations sont retirées de l'historique et
+ * l'annulation est conservée dans le journal d'audit.
+ */
+export async function undoScan(session: BusinessSession, intentId: string): Promise<UndoResult> {
+  if (!/^[0-9a-f-]{36}$/i.test(intentId)) return { ok: false, error: "Requête invalide." };
+  try {
+    return await transaction(async (client) => {
+      const { rows: ops } = await client.query(
+        `select t.id, t.membership_id, t.kind, t.amount, t.balance_after, t.created_at, t.staff_member_id, p.kind as program_kind,
+                p.establishment_id
+           from transactions t join memberships m on m.id = t.membership_id join programs p on p.id = m.program_id
+          where t.scan_intent_id = $1
+          order by t.created_at, t.id`,
+        [intentId],
+      );
+      if (ops.length === 0) throw new ScanError("Passage introuvable ou déjà annulé.");
+      const first = ops[0];
+      if (first.staff_member_id !== session.staffId || first.establishment_id !== session.establishment.id) {
+        throw new ScanError("Seule la personne qui a validé ce passage peut l'annuler.");
+      }
+      if (Date.now() - new Date(first.created_at).getTime() > UNDO_WINDOW_SECONDS * 1000) {
+        throw new ScanError("Le délai de 2 minutes est dépassé : ce passage ne peut plus être annulé.");
+      }
+
+      await client.query("select 1 from memberships where id = $1 for update", [first.membership_id]);
+      const { rows: later } = await client.query(
+        `select 1 from transactions where membership_id = $1 and (scan_intent_id is distinct from $2) and created_at >= $3 limit 1`,
+        [first.membership_id, intentId, first.created_at],
+      );
+      if (later[0]) throw new ScanError("Un autre passage a été enregistré sur cette carte depuis : annulation impossible.");
+
+      const before = (first.balance_after as number) - (first.kind === "reward_redeem" ? -first.amount : first.amount);
+      const column = first.program_kind === "stamps" ? "stamps" : "points";
+      await client.query("delete from transactions where scan_intent_id = $1", [intentId]);
+      await client.query(
+        `update memberships set ${column} = $2, updated_at = now(), pass_generation = pass_generation + 1,
+                last_visit_at = (select max(created_at) from transactions where membership_id = $1)
+          where id = $1`,
+        [first.membership_id, before],
+      );
+      await audit(
+        {
+          userId: session.user.id,
+          establishmentId: session.establishment.id,
+          action: "scan.undo",
+          details: { membershipId: first.membership_id, operations: ops.map((o) => `${o.kind}:${o.amount}`), balanceAfter: before },
+          ip: await clientIp(),
+        },
+        client,
+      );
+      return { ok: true as const, membershipId: first.membership_id as string, balance: before };
+    });
+  } catch (error) {
+    if (error instanceof ScanError) return { ok: false, error: error.message };
+    throw error;
+  }
+}

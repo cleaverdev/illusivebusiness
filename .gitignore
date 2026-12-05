@@ -48,3 +48,7 @@ next-env.d.ts
 ios/**/xcuserdata/
 ios/**/*.xcuserstate
 ios/build/
+ios/build-device/
+
+# Identifiants locaux
+*.local.txt

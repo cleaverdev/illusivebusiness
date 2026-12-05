@@ -63,6 +63,15 @@ export async function pushProgramUpdate(programId: string) {
   await pushPassUpdates(rows.map((r) => r.id));
 }
 
+/** Toutes les cartes des clients d'un établissement (nom, adresse ou rappel de proximité modifiés). */
+export async function pushEstablishmentUpdate(establishmentId: string) {
+  const { rows } = await db.query(
+    "select m.id from memberships m join programs p on p.id = m.program_id where p.establishment_id = $1",
+    [establishmentId],
+  );
+  await pushPassUpdates(rows.map((r) => r.id));
+}
+
 export async function logWallet(message: string) {
   await db.query("insert into wallet_logs (message) values ($1)", [message.slice(0, 2000)]).catch(() => {});
 }

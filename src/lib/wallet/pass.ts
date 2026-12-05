@@ -115,6 +115,18 @@ export async function buildPass(card: MembershipCard, webServiceURL: string) {
     labelColor: rgb(d.label),
     sharingProhibited: true,
     voided,
+    // Rappel de proximité : Wallet affiche la carte et ce message sur l'écran verrouillé près de l'établissement.
+    ...(card.establishment.nearby && !voided
+      ? {
+          locations: [
+            {
+              latitude: card.establishment.nearby.latitude,
+              longitude: card.establishment.nearby.longitude,
+              relevantText: card.establishment.nearby.message,
+            },
+          ],
+        }
+      : {}),
     storeCard: {
       headerFields: [
         {
